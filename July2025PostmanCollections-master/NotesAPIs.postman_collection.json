@@ -1,0 +1,146 @@
+{
+	"info": {
+		"_postman_id": "1a812118-1d38-449f-adfa-faf810a779e0",
+		"name": "NotesAPIs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "732190"
+	},
+	"item": [
+		{
+			"name": "1-GetALLNotes",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://13.233.127.154:8080/api/notes",
+					"protocol": "http",
+					"host": [
+						"13",
+						"233",
+						"127",
+						"154"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"notes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2-AddANote",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"API Notes\",\n    \"content\": \"API autoamtion notes\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://13.233.127.154:8080/api/notes",
+					"protocol": "http",
+					"host": [
+						"13",
+						"233",
+						"127",
+						"154"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"notes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3-GetASingleNote",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://13.233.127.154:8080/api/notes/944",
+					"protocol": "http",
+					"host": [
+						"13",
+						"233",
+						"127",
+						"154"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"notes",
+						"944"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4-UpdateANote",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"MY API Notes\",\n    \"content\": \"MY API autoamtion notes content\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://13.233.127.154:8080/api/notes/1099",
+					"protocol": "http",
+					"host": [
+						"13",
+						"233",
+						"127",
+						"154"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"notes",
+						"1099"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5-DeleteANote",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://13.233.127.154:8080/api/notes/944",
+					"protocol": "http",
+					"host": [
+						"13",
+						"233",
+						"127",
+						"154"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"notes",
+						"944"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

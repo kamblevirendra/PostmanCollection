@@ -1,0 +1,21 @@
+{
+	"id": "a14c6dd6-dab0-4c63-b92c-bf033874c9ab",
+	"name": "GoRestEnv",
+	"values": [
+		{
+			"key": "baseURL",
+			"value": "https://gorest.co.in/",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "tokenID",
+			"value": "d0bf1714ac04c10dd2982e009d2dffe694a8e0b53af518cb7370e41e046a72f6",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2025-09-09T15:18:28.267Z",
+	"_postman_exported_using": "Postman/11.34.5"
+}

@@ -1,0 +1,281 @@
+{
+	"info": {
+		"_postman_id": "7e4067fe-492e-477f-8752-5be95731bed4",
+		"name": "API Schema Validations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "732190"
+	},
+	"item": [
+		{
+			"name": "1-GetALLUsers",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let schema = {",
+							"  \"$schema\": \"http://json-schema.org/draft-07/schema#\",",
+							"  \"title\": \"Generated schema for Root\",",
+							"  \"type\": \"array\",",
+							"  \"items\": {",
+							"    \"type\": \"object\",",
+							"    \"properties\": {",
+							"      \"id\": {",
+							"        \"type\": \"number\"",
+							"      },",
+							"      \"name\": {",
+							"        \"type\": \"string\"",
+							"      },",
+							"      \"email\": {",
+							"        \"type\": \"string\"",
+							"      },",
+							"      \"gender\": {",
+							"        \"type\": \"string\"",
+							"      },",
+							"      \"status\": {",
+							"        \"type\": \"string\"",
+							"      }",
+							"    },",
+							"    \"required\": [",
+							"      \"id\",",
+							"      \"name\",",
+							"      \"email\",",
+							"      \"gender\",",
+							"      \"status\",",
+							"    ]",
+							"  }",
+							"};",
+							"",
+							"//1. using postman schema validation:",
+							"pm.test('check users api schema', function(){",
+							"    pm.response.to.have.jsonSchema(schema);",
+							"});",
+							"",
+							"//2. using AJV api:",
+							"let Ajv = require('ajv');",
+							"let ajv = new Ajv();",
+							"let response = pm.response.json();",
+							"pm.test('check users api schema using AJV', function(){",
+							"    pm.expect(ajv.validate(schema, response)).to.be.true;",
+							"});",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2-GetAUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let schema = {",
+							"  \"$schema\": \"http://json-schema.org/draft-07/schema#\",",
+							"  \"title\": \"Generated schema for Root\",",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"id\": {",
+							"      \"type\": \"number\"",
+							"    },",
+							"    \"name\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"email\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"gender\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"status\": {",
+							"      \"type\": \"string\"",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"id\",",
+							"    \"name\",",
+							"    \"email\",",
+							"    \"gender\",",
+							"    \"status\"",
+							"  ]",
+							"};",
+							"",
+							"//1. using postman schema validation:",
+							"",
+							"pm.test('check single user api schema', function(){",
+							"    pm.response.to.have.jsonSchema(schema);",
+							"});",
+							"",
+							"//2. using AJV api:",
+							"let Ajv = require('ajv');",
+							"let ajv = new Ajv();",
+							"let response = pm.response.json();",
+							"pm.test('check single user api schema using AJV', function(){",
+							"    pm.expect(ajv.validate(schema, response)).to.be.true;",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/8097954",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						"8097954"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3-getProducts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let schema = {",
+							"  \"$schema\": \"http://json-schema.org/draft-07/schema#\",",
+							"  \"title\": \"Generated schema for Root\",",
+							"  \"type\": \"array\",",
+							"  \"items\": {",
+							"    \"type\": \"object\",",
+							"    \"properties\": {",
+							"      \"id\": {",
+							"        \"type\": \"number\"",
+							"      },",
+							"      \"title\": {",
+							"        \"type\": \"string\"",
+							"      },",
+							"      \"price\": {",
+							"        \"type\": \"number\"",
+							"      },",
+							"      \"description\": {",
+							"        \"type\": \"string\"",
+							"      },",
+							"      \"category\": {",
+							"        \"type\": \"string\"",
+							"      },",
+							"      \"image\": {",
+							"        \"type\": \"string\"",
+							"      },",
+							"      \"rating\": {",
+							"        \"type\": \"object\",",
+							"        \"properties\": {",
+							"          \"rate\": {",
+							"            \"type\": \"number\"",
+							"          },",
+							"          \"count\": {",
+							"            \"type\": \"number\"",
+							"          }",
+							"        },",
+							"        \"required\": [",
+							"          \"rate\",",
+							"          \"count\"",
+							"        ]",
+							"      }",
+							"    },",
+							"    \"required\": [",
+							"      \"id\",",
+							"      \"title\",",
+							"      \"price\",",
+							"      \"description\",",
+							"      \"category\",",
+							"      \"image\",",
+							"      \"rating\"",
+							"    ]",
+							"  }",
+							"};",
+							"",
+							"",
+							"//schema validation - cotract testing",
+							"//1. using postman schema validation:",
+							"pm.test('check get product api schema', function(){",
+							"    pm.response.to.have.jsonSchema(schema);",
+							"});",
+							"",
+							"//2. using AJV api:",
+							"let Ajv = require('ajv');",
+							"let ajv = new Ajv();",
+							"let response = pm.response.json();",
+							"pm.test('check get product api schema using AJV', function(){",
+							"    pm.expect(ajv.validate(schema, response)).to.be.true;",
+							"});",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://fakestoreapi.com/products",
+					"protocol": "https",
+					"host": [
+						"fakestoreapi",
+						"com"
+					],
+					"path": [
+						"products"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

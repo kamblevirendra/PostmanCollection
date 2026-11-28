@@ -1,0 +1,113 @@
+{
+	"info": {
+		"_postman_id": "16a789f3-351c-4550-a0bf-0a3e57c1d73a",
+		"name": "GET-PUT ChainTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "732190"
+	},
+	"item": [
+		{
+			"name": "1-GetAUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let getResponse = pm.response.json(); //json array",
+							"let userIDs = getResponse.map(ele => ele.id); //array variable - [8064676, 8064675, 8064674.....8064673] - 10 users",
+							"console.log(userIDs);",
+							"",
+							"pm.variables.set('USER_IDS', userIDs);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{tokenID}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseURL}}/public/v2/users",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2-UpdateAUser",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"//get the local variable: USER_IDS",
+							"let userIDs = pm.variables.get('USER_IDS'); //[8064676,8064675,8064674,8064671,8065079,8064677,8065080,8065088,8064672,8064673] --> []",
+							"console.log('user array in put call:'+ userIDs);",
+							"",
+							"console.log(userIDs.length);//10 - 9 - 8 - 7 -------0",
+							"",
+							"pm.variables.set('singleUserID', userIDs.shift());",
+							"",
+							"if(Array.isArray(userIDs) && userIDs.length>0){ //true && 0>0",
+							"    //call the put api - 2-UpdateAUser",
+							"    pm.execution.setNextRequest('2-UpdateAUser');",
+							"}",
+							"else{",
+							"    console.log('all the users are updated....');",
+							"    console.log('DONE!!!');",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{tokenID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"status\": \"active\",\n    \"email\": \"naveenautomationlabs{{$randomLastName}}@gmail.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/public/v2/users/{{singleUserID}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						"{{singleUserID}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

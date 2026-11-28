@@ -1,0 +1,339 @@
+{
+	"info": {
+		"_postman_id": "fc50a4aa-6daf-4c31-87d8-5eb2308e4ee5",
+		"name": "GoRest-Workflow",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "732190"
+	},
+	"item": [
+		{
+			"name": "sanity",
+			"item": [
+				{
+					"name": "1-Create A User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonResponse = pm.response.json();",
+									"let userID = jsonResponse.id;",
+									"console.log('user id is : '+ userID);",
+									"",
+									"pm.collectionVariables.set('newUserID', userID);",
+									"",
+									"//pm.variables.set('myUserID', userID);",
+									"",
+									"//test cases:",
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 1000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+									"});",
+									"",
+									"// L D E C G",
+									"",
+									"console.log(pm.globals.get(\"dbusername\"));"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{tokenID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"{{$randomUserName}}\",\n    \"gender\": \"male\",\n    \"email\": \"api{{$randomLastName}}@opencart.com\",\n    \"status\": \"active\"    \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/public/v2/users",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"public",
+								"v2",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2-Get A User",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									" let userID = pm.collectionVariables.get('newUserID');",
+									"",
+									"//let uid = pm.variables.get('myUserID');",
+									"pm.variables.set('uid', userID);",
+									"",
+									"///some other purpose - logic",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//test cases:",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 2000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(2000);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{tokenID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseURL}}/public/v2/users/{{uid}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"public",
+								"v2",
+								"users",
+								"{{uid}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "regression",
+			"item": [
+				{
+					"name": "1-Create A User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonResponse = pm.response.json();",
+									"let userID = jsonResponse.id;",
+									"console.log('user id is : '+ userID);",
+									"",
+									"pm.collectionVariables.set('newUserID', userID);",
+									"",
+									"//pm.variables.set('myUserID', userID);",
+									"",
+									"//test cases:",
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 1000ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+									"});",
+									"",
+									"// L D E C G"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{tokenID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"{{$randomUserName}}\",\n    \"gender\": \"male\",\n    \"email\": \"api{{$randomLastName}}@opencart.com\",\n    \"status\": \"active\"    \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/public/v2/users",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"public",
+								"v2",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3-Update A User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//test cases:",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{tokenID}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"inactive\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/public/v2/users/{{newUserID}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"public",
+								"v2",
+								"users",
+								"{{newUserID}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4-Delete A User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"//test cases:",
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{tokenID}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseURL}}/public/v2/users/{{newUserID}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"public",
+								"v2",
+								"users",
+								"{{newUserID}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "https://gorest.co.in",
+			"type": "string"
+		},
+		{
+			"key": "tokenID",
+			"value": "d0bf1714ac04c10dd2982e009d2dffe694a8e0b53af518cb7370e41e046a72f6",
+			"type": "string"
+		},
+		{
+			"key": "newUserID",
+			"value": ""
+		}
+	]
+}

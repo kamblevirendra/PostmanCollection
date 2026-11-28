@@ -1,0 +1,759 @@
+{
+	"info": {
+		"_postman_id": "ff2bcfe5-b8c6-4d5b-88b4-170c20841038",
+		"name": "ImportantScripts",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "732190"
+	},
+	"item": [
+		{
+			"name": "1-AddHeaderUsingScript",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"//1. single header: <key-value> pair",
+							"",
+							"// pm.request.headers.add({",
+							"//     key: 'x-naveen',",
+							"//     value: 'NaveenAutomationLabs'",
+							"// });",
+							"",
+							"",
+							"//2. multiple headers:",
+							"let myHeaders = [",
+							"    {key: 'x-chrome', value: '135.0'},",
+							"    {key: 'x-firefox', value: '134.0'},",
+							"    {key: 'x-edge', value: '133.0'}",
+							"];",
+							"",
+							"myHeaders.forEach(ele => pm.request.headers.add(ele));",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2-RemoveAHeader",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.request.headers.remove('x-Naveen');"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-Naveen",
+						"value": "testing",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3-UpdateAHeader",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.request.headers.upsert({",
+							"    key: 'Authorization',",
+							"    value: 'Bearer d0bf1714ac04c10dd2982e009d2dffe694a8e0b53af518cb7370e41e046a72f6'",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "token123",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4-Add a delay before response",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"//json",
+							"//read",
+							"setTimeout(()=>{},3000);",
+							"//validate",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5-Parse HTML response using Cheerio API",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//htm parsing lib - cheerio lib",
+							"let cheerio = require('cheerio');",
+							"",
+							"pm.test(\"check that html body contains The Internet\", function () {",
+							"    pm.expect(pm.response.text()).to.include(\"The Internet\");",
+							"});",
+							"",
+							"",
+							"pm.test(\"check that html body contains login form\", function(){",
+							"",
+							"    let res = cheerio.load(pm.response.text());",
+							"    let loginForm =  res('[name = \"login\"]');",
+							"    console.log('login form --->'+ loginForm);",
+							"",
+							"    let actionAttrValue = loginForm.attr('action');",
+							"    console.log('action attr value --->' + actionAttrValue);",
+							"",
+							"    //check form length = 1",
+							"    let loginFormLength = loginForm.length;",
+							"    console.log('total number of forms --->' + loginFormLength);",
+							"    pm.expect(loginFormLength).to.be.eql(1);",
+							"",
+							"    ",
+							"    pm.expect(loginForm.find('#username').length).to.be.eql(1);",
+							"    pm.expect(loginForm.find('#password').length).to.be.eql(1);",
+							"",
+							"    ",
+							"",
+							"})",
+							"",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://the-internet.herokuapp.com/login",
+					"protocol": "https",
+					"host": [
+						"the-internet",
+						"herokuapp",
+						"com"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6-CreateMultipleUsers",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"//LDECG",
+							"",
+							"pm.environment.set(\"requestJson\", JSON.stringify(pm.iterationData.toObject()));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{{requestJson}}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://httpbin.org/post",
+					"protocol": "http",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "7-Fetch URL from response and use it in GET API CALL",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let resData = pm.response.json();",
+							"let urlData = resData.json.urls; //object",
+							"console.log(urlData);",
+							"",
+							"//[u1,u2,u3..u5]",
+							"Object.keys(urlData).forEach(e =>{",
+							"    pm.test('check urls test', function(){",
+							"        pm.sendRequest({",
+							"            'url' : urlData[e],",
+							"            'method' : 'GET'",
+							"        }, function(error, response){",
+							"            if(error){",
+							"                console.log(error);",
+							"            }",
+							"            else{",
+							"                console.log(response.code);//200",
+							"                pm.response.to.have.status(200);",
+							"                ",
+							"            }",
+							"        })",
+							"    })",
+							"})",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"productname\" : \"macbookpro\",\n    \"urls\":{\n        \"u1\" : \"https://naveenautomationlabs.com/opencart/index.php?route=account/login\",\n        \"u2\" : \"https://google.com\",\n        \"u3\" : \"https://gorest.co.in/public/v2/users\",\n        \"u4\" : \"https://gorest.co.in/public/v2/users\",\n        \"u5\" : \"https://gorest.co.in/public/v2/users\",\n        \"u6\" : \"https://naveenautomationlabs.com/opencart/index.php?route=account/register\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://httpbin.org/post",
+					"protocol": "http",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "8-Add a request body dynamically with random emailId",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"function getRandomString(){",
+							"    return Math.random().toString(36).substring(2);",
+							"}",
+							"",
+							"let emailId = \"apiuser_\"+getRandomString()+\"@nal.com\";",
+							"console.log(emailId);",
+							"",
+							"let rawBody = pm.request.body.raw; //name, gender, status -- JSON",
+							"console.log(\"before adding the email: \"+ rawBody);",
+							"",
+							"//JSON string to JS object",
+							"let requestBody = JSON.parse(rawBody);//JS object",
+							"requestBody.email = emailId;",
+							"console.log('after adding the email :' + JSON.stringify(requestBody));",
+							"",
+							"//no need to parse it back to json...PM will handle it explicitly...",
+							"pm.request.body.raw = requestBody;"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{tokenID}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Api User\",\n    \"gender\": \"male\",\n    \"status\": \"active\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "9-Visualize the Response",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// // Short summary: Visualize response data in a table format.",
+							"// var template = `",
+							"// <style type=\"text/css\">",
+							"//     .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}",
+							"//     .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}",
+							"//     .tftable tr {background-color:#ffffff;}",
+							"//     .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}",
+							"//     .tftable tr:hover {background-color:#e0ffff;}",
+							"// </style>",
+							"",
+							"// <table class=\"tftable\" border=\"1\">",
+							"//     <tr>",
+							"//         <th>ID</th>",
+							"//         <th>Name</th>",
+							"//         <th>Email</th>",
+							"//         <th>Gender</th>",
+							"//         <th>Status</th>",
+							"//     </tr>",
+							"//     {{#each response}}",
+							"//     <tr>",
+							"//         <td>{{id}}</td>",
+							"//         <td>{{name}}</td>",
+							"//         <td>{{email}}</td>",
+							"//         <td>{{gender}}</td>",
+							"//         <td>{{status}}</td>",
+							"//     </tr>",
+							"//     {{/each}}",
+							"// </table>",
+							"// `;",
+							"",
+							"// function constructVisualizerPayload() {",
+							"//     var res = pm.response.json();",
+							"//     return { response: res };",
+							"// }",
+							"",
+							"// pm.visualizer.set(template, constructVisualizerPayload());",
+							"",
+							"",
+							"//test cases:",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response time is less than 1000ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);",
+							"});",
+							"",
+							"const response = pm.response.json();",
+							"",
+							"pm.test(\"Each user has a valid ID and it is not null\", function () {",
+							"    response.forEach(user => {",
+							"        pm.expect(user).to.have.property('id');",
+							"        pm.expect(user.id).to.not.be.null;",
+							"    });",
+							"});",
+							"",
+							"pm.test(\"Each user has a valid gender value\", function () {",
+							"    const validGenders = ['male', 'female'];",
+							"    const response = pm.response.json();",
+							"    ",
+							"    response.forEach(user => {",
+							"        pm.expect(user).to.have.property('gender');",
+							"        pm.expect(validGenders).to.include(user.gender);",
+							"    });",
+							"});",
+							"",
+							"",
+							"pm.test(\"Each user has a valid email format\", function () {",
+							"    const response = pm.response.json();",
+							"    const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;",
+							"",
+							"    response.forEach(user => {",
+							"        pm.expect(user).to.have.property('email');",
+							"        pm.expect(user.email).to.match(emailPattern);",
+							"    });",
+							"});",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "10-fake product api test cases",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const Ajv = require(\"ajv\"); // Ensure ajv is defined",
+							"const ajv = new Ajv(); // Create an instance of Ajv",
+							"",
+							"const response = pm.response.json();",
+							"",
+							"response.forEach(product => {",
+							"    pm.test(`Price for product ID ${product.id} is greater than 1.0`, function () {",
+							"        pm.expect(product.price).to.be.greaterThan(1.0);",
+							"    });",
+							"",
+							"    pm.test(`Rating for product ID ${product.id} is greater than 1.0`, function () {",
+							"        pm.expect(product.rating.rate).to.be.greaterThan(1.0);",
+							"    });",
+							"});",
+							"",
+							"",
+							"const productSchema = {",
+							"    type: \"object\",",
+							"    properties: {",
+							"        id: { type: \"number\" },",
+							"        title: { type: \"string\" },",
+							"        price: { type: \"number\" },",
+							"        description: { type: \"string\" },",
+							"        category: { type: \"string\" },",
+							"        image: { type: \"string\" },",
+							"        rating: {",
+							"            type: \"object\",",
+							"            properties: {",
+							"                rate: { type: \"number\" },",
+							"                count: { type: \"number\" }",
+							"            },",
+							"            required: [\"rate\", \"count\"]",
+							"        }",
+							"    },",
+							"    required: [\"id\", \"title\", \"price\", \"description\", \"category\", \"image\", \"rating\"]",
+							"};",
+							"",
+							"response.forEach(product => {",
+							"    pm.test(`Product schema validation for ID ${product.id}`, function () {",
+							"        const validate = ajv.compile(productSchema);",
+							"        const valid = validate(product);",
+							"        pm.expect(valid, JSON.stringify(validate.errors)).to.be.true;",
+							"    });",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://fakestoreapi.com/products",
+					"protocol": "https",
+					"host": [
+						"fakestoreapi",
+						"com"
+					],
+					"path": [
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "11- Get Data From JSON Array and Assert",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let resData = pm.response.json();",
+							"console.log(resData.json.regionId);",
+							"",
+							"let filtersData = resData.json.filters; //array",
+							"console.log('filters data: ', filtersData);",
+							"",
+							"let countryData = filtersData.find(e => e.name === 'COUNTRY');",
+							"let vendorData = filtersData.find(e => e.name === 'VENDOR');",
+							"let manufData = filtersData.find(e => e.name === 'MANUFACTURER');",
+							"",
+							"console.log(countryData);",
+							"console.log(vendorData);",
+							"console.log(manufData);",
+							"",
+							"pm.test('check filters is an array', function(){",
+							"    pm.expect(filtersData).to.be.an('array');",
+							"})",
+							"",
+							"pm.test('check country data', function(){",
+							"    pm.expect(countryData).to.be.exist;",
+							"    pm.expect(countryData.isAllowed).to.be.true;",
+							"    pm.expect(countryData.id).to.be.eql(102);",
+							"    pm.expect(countryData.name).to.be.eql('COUNTRY');",
+							"})",
+							"",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"companyId\": 10101, //json object\n    \"regionId\": 36554, //json object\n    \"filters\": [  //json array\n        {\n            \"id\": 101,\n            \"name\": \"VENDOR\",\n            \"isAllowed\": false\n        },\n        {\n            \"id\": 102,\n            \"name\": \"COUNTRY\",\n            \"isAllowed\": true\n        },\n        \n        {\n            \"id\": 103,\n            \"name\": \"MANUFACTURER\",\n            \"isAllowed\": false\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://httpbin.org/post",
+					"protocol": "http",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "12-Read Complex JSON Array",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let resdata = pm.response.json().json;",
+							"",
+							"console.log(resdata);//array",
+							"",
+							"let filtersData = []; //empty array",
+							"",
+							"resdata.forEach(company =>{",
+							"    company.filters.forEach(filter =>{",
+							"        filtersData.push(filter);",
+							"    })",
+							"});",
+							"",
+							"console.log(filtersData);",
+							"console.log(filtersData.length);//15 -- all the filters",
+							"",
+							"//15 ---> 2 where name = COUNTRY",
+							"",
+							"let countryDataArray = filtersData.filter(e => e.name === 'COUNTRY');",
+							"console.log(countryDataArray);",
+							"console.log(countryDataArray.length);//2",
+							"",
+							"pm.test('check country filter data', function(){",
+							"    countryDataArray.forEach(e =>{",
+							"        pm.expect(e.id).to.be.eql(102);",
+							"        pm.expect(e.isAllowed).to.be.eql(true);",
+							"        pm.expect(e.name).to.be.eql('COUNTRY');",
+							"",
+							"    })",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"companyId\": 10101,\n        \"regionId\": 36554,\n        \"filters\": [\n            {\n                \"id\": 101,\n                \"name\": \"VENDOR\",\n                \"isAllowed\": false\n            },\n            {\n                \"id\": 102,\n                \"name\": \"COUNTRY\",\n                \"isAllowed\": true\n            },\n            {\n                \"id\": 103,\n                \"name\": \"MANUFACTURER\",\n                \"isAllowed\": false\n            }\n        ]\n    },\n    {\n        \"companyId\": 10102,\n        \"regionId\": 36555,\n        \"filters\": [\n            {\n                \"id\": 101,\n                \"name\": \"VENDOR\",\n                \"isAllowed\": false\n            },\n            {\n                \"id\": 102,\n                \"name\": \"COUNTRY\",\n                \"isAllowed\": true\n            },\n            {\n                \"id\": 103,\n                \"name\": \"MANUFACTURER\",\n                \"isAllowed\": false\n            }\n        ]\n    },\n    {\n        \"companyId\": 10103,\n        \"regionId\": 36556,\n        \"filters\": [\n            {\n                \"id\": 104,\n                \"name\": \"CATEGORY\",\n                \"isAllowed\": true\n            },\n            {\n                \"id\": 105,\n                \"name\": \"BRAND\",\n                \"isAllowed\": false\n            },\n            {\n                \"id\": 106,\n                \"name\": \"TYPE\",\n                \"isAllowed\": true\n            }\n        ]\n    },\n    {\n        \"companyId\": 10104,\n        \"regionId\": 36557,\n        \"filters\": [\n            {\n                \"id\": 107,\n                \"name\": \"PRICE\",\n                \"isAllowed\": true\n            },\n            {\n                \"id\": 108,\n                \"name\": \"RATING\",\n                \"isAllowed\": false\n            },\n            {\n                \"id\": 109,\n                \"name\": \"AVAILABILITY\",\n                \"isAllowed\": true\n            }\n        ]\n    },\n    {\n        \"companyId\": 10105,\n        \"regionId\": 36558,\n        \"filters\": [\n            {\n                \"id\": 110,\n                \"name\": \"DISCOUNT\",\n                \"isAllowed\": true\n            },\n            {\n                \"id\": 111,\n                \"name\": \"PROMOTION\",\n                \"isAllowed\": false\n            },\n            {\n                \"id\": 112,\n                \"name\": \"NEW_ARRIVAL\",\n                \"isAllowed\": true\n            }\n        ]\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://httpbin.org/post",
+					"protocol": "http",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"post"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

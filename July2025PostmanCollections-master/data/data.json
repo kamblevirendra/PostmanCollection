@@ -1,0 +1,40 @@
+[
+    {
+        "name": "naveen",
+        "city": "Bangalore"
+    },
+    {
+        "name": "Jyothi",
+        "city": "Delhi",
+        "designation": "SDET"
+    },
+    {
+        "name": "Anusha",
+        "city": "NY",
+        "language": [
+            "Java, JavaScript"
+        ]
+    },
+    {
+        "firstname": "Shubham",
+        "lastname": "Gupta",
+        "totalprice": 111,
+        "depositpaid": true,
+        "bookingdates": {
+            "checkin": "2018-01-01",
+            "checkout": "2019-01-01"
+        },
+        "additionalneeds": "Breakfast"
+    },
+    {
+        "firstname": "Dinesh",
+        "totalAmount": 111,
+        "additionalneeds": "Breakfast"
+    },
+    {
+        "firstname": "Tom",
+        "totalAmount": 1000,
+        "additionalneeds": "Dinner",
+        "designation": "SDET"
+    }
+]

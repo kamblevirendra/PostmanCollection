@@ -1,0 +1,119 @@
+{
+	"info": {
+		"_postman_id": "de712a74-ac72-4cc5-8fa1-76f8755f5949",
+		"name": "QueryAndPathParams",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "732190"
+	},
+	"item": [
+		{
+			"name": "1-GetUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(pm.response.json().length);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/:version/users?page=1&per_page=40&gender=female&status=active&email=naveen@gmail.com&name=naveen",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						":version",
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "40"
+						},
+						{
+							"key": "gender",
+							"value": "female"
+						},
+						{
+							"key": "status",
+							"value": "active"
+						},
+						{
+							"key": "email",
+							"value": "naveen@gmail.com"
+						},
+						{
+							"key": "name",
+							"value": "naveen"
+						}
+					],
+					"variable": [
+						{
+							"key": "version",
+							"value": "v2",
+							"type": "string"
+						},
+						{
+							"key": "os",
+							"value": "windows",
+							"type": "string"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2-formula f2 racing api",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.jolpi.ca/ergast/f1/:season/:round/pitstops",
+					"protocol": "https",
+					"host": [
+						"api",
+						"jolpi",
+						"ca"
+					],
+					"path": [
+						"ergast",
+						"f1",
+						":season",
+						":round",
+						"pitstops"
+					],
+					"variable": [
+						{
+							"key": "season",
+							"value": "2024"
+						},
+						{
+							"key": "round",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

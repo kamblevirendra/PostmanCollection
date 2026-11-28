@@ -1,0 +1,265 @@
+{
+	"info": {
+		"_postman_id": "364db6ce-dd03-4b4b-99ea-14f9bcb2b77b",
+		"name": "SeleniumWebDriverAPIs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "732190"
+	},
+	"item": [
+		{
+			"name": "1-launch browser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let response = pm.response.json();",
+							"let sessionID = response.value.sessionId;",
+							"console.log('sessions id :'+ sessionID);",
+							"",
+							"//Local variable: set",
+							"pm.variables.set('SID', sessionID); //local var = SID"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"content-type": true
+				}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"capabilities\": {\n        \"alwaysMatch\": {\n            \"browserName\": \"chrome\"\n        }\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/session",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"session"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2-enter url",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let appurl = \"https://www.google.com\";",
+							"pm.variables.set('APPURL', appurl);",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"content-type": true
+				}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"url\": \"{{APPURL}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/session/{{SID}}/url",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"session",
+						"{{SID}}",
+						"url"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3-find an element",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let response = pm.response.json();",
+							"let value = response.value;",
+							"let elementID = value['element-6066-11e4-a52e-4f735466cecf'];",
+							"console.log('element id :'+ elementID);",
+							"",
+							"pm.variables.set('ELEMENTID', elementID);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"content-type": true
+				}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"using\": \"xpath\",\n    \"value\": \"//textarea[@name='q']\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/session/{{SID}}/element",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"session",
+						"{{SID}}",
+						"element"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4-sendkeys",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"content-type": true
+				}
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"text\": \"Hello, Naveen Automation Labs!\"\n}\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/session/{{SID}}/element/{{ELEMENTID}}/value",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"session",
+						"{{SID}}",
+						"element",
+						"{{ELEMENTID}}",
+						"value"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5-CloseBrowser",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/session/{{SID}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"session",
+						"{{SID}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
